@@ -32,25 +32,15 @@ For Claude Code project memory, use `--claude-code "/path/to/your/repo"` in plac
 
 ### Try it with sample notes
 
-Run this in Bash or Zsh with Node.js 18 or newer. It creates two temporary notes, asks the read-only MCP server to recall the `review` note named in `requires`, and follows its link to `checks`.
+Use the 0.3.1 GitHub preview with Node.js 18 or later. Run this from a source checkout. The [example](examples/read-only-search.mjs) starts the pinned preview as a read-only MCP server in a temporary folder.
 
 ```sh
-(
-  sample_dir=$(mktemp -d "${TMPDIR:-/tmp}/recall-demo.XXXXXX") || exit
-  trap 'rm "$sample_dir/review.md" "$sample_dir/checks.md"; rmdir "$sample_dir"' EXIT
-
-  printf '%s\n' 'Before merging, follow [[checks]].' > "$sample_dir/review.md"
-  printf '%s\n' 'Run the focused test before merging.' > "$sample_dir/checks.md"
-
-  printf '%s\n' \
-    '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"recall-demo","version":"1"}}}' \
-    '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
-    '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"memory_recall","arguments":{"requires":["review"]}}}' |
-    npx -y @fainir/recall@0.3.0 --dir "$sample_dir" --read-only
-)
+node examples/read-only-search.mjs review
 ```
 
-In the last JSON response, `result.content[0].text` contains both `Before merging, follow [[checks]].` and `Run the focused test before merging.` The second line comes from the linked note. Use the setup below to connect your own project.
+Recall follows `review` to `checks`. The script checks that it found the instruction to run the focused test, masked a fictional named value, and left the files unchanged.
+
+On a later day, open a fresh terminal and run `node examples/read-only-search.mjs handoff`. A new MCP process follows `handoff` to `owners` and checks who owns the sample release. If you share results in [Issues](https://github.com/fainir/recall/issues), say which check passed and your Node.js version. Leave the contents of private notes out.
 
 ### Run from source
 
