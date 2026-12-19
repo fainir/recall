@@ -5,6 +5,8 @@
 [![npm](https://img.shields.io/npm/v/@fainir/recall)](https://www.npmjs.com/package/@fainir/recall)
 [![fainir/recall MCP server](https://glama.ai/mcp/servers/fainir/recall/badges/score.svg)](https://glama.ai/mcp/servers/fainir/recall)
 [![Mentioned in Awesome MCP Servers](https://awesome.re/mentioned-badge.svg)](https://github.com/TensorBlock/awesome-mcp-servers)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fainir-recall-a5c98aa2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fainir-recall-a5c98aa2)
+
 
 **Your Claude Code memory, in every agent.** recall reads and writes the memory Claude Code keeps for each project, so Codex, Cursor or an agent you build yourself can use the same memories, over MCP or from code. Zero dependencies, no vectors, no database: the memories stay plain Markdown files.
 
