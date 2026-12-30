@@ -16,6 +16,17 @@ recall makes that memory portable. It finds the same directory Claude Code uses 
   <img src="assets/demo.png" width="860" alt="Codex calling recall: memory_list shows three memories Claude Code wrote, then memory_recall returns feedback_testing and follows its [[reference_ci]] link on its own, in 180 tokens.">
 </p>
 
+## Can Codex and Claude Code share memory?
+
+Not by themselves: each keeps its own files and does not read the other's. With recall, Codex reads the memory Claude Code already has:
+
+```bash
+codex mcp add recall -- npx -y @fainir/recall --claude-code /path/to/your/repo --read-only
+```
+
+- [How to share memory between Codex and Claude Code](docs/share-memory-codex-claude-code.md): the rules in one `AGENTS.md`, the memories over MCP
+- [Where does Claude Code store its memory?](docs/where-claude-code-stores-memory.md): every place, how much is read, how to move it
+
 ## Quick start: share it over MCP
 
 ### Use the 0.3.1 GitHub preview
@@ -177,7 +188,7 @@ and adds a line to `MEMORY.md`, the index Claude Code loads at the start of ever
 
 Rewriting an existing memory keeps the fields recall does not own, such as Claude Code's `originSessionId`.
 
-## Where Claude Code keeps the memory
+## Where does Claude Code store its memory?
 
 `claudeCodeMemoryDir(repo)` returns the directory, using Claude Code's rules:
 
