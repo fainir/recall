@@ -28,7 +28,7 @@ Claude Code has two kinds of memory: files you write, and notes it writes itself
 |---|---|---|
 | Auto memory of a project | `~/.claude/projects/<project>/memory/` | Claude |
 | Your rules for all projects | `~/.claude/CLAUDE.md` | You |
-| The rules of a project | `CLAUDE.md` or `.claude/CLAUDE.md` in the project, or [`AGENTS.md`](https://code.claude.com/docs/en/memory#agents-md) if there is no `CLAUDE.md` | You and your team |
+| The rules of a project | `CLAUDE.md` or `.claude/CLAUDE.md` in the project, or [`AGENTS.md`](https://code.claude.com/docs/en/memory#agents-md) if there is no `CLAUDE.md` and no `CLAUDE.local.md` | You and your team |
 | Your own rules for one project | `CLAUDE.local.md` in the project | You |
 | Rules of a company | macOS `/Library/Application Support/ClaudeCode/CLAUDE.md`, Linux `/etc/claude-code/CLAUDE.md`, Windows `C:\Program Files\ClaudeCode\CLAUDE.md` | IT |
 | Memory of a subagent, if it has one | `~/.claude/agent-memory/<agent>/`, or `.claude/agent-memory/<agent>/` in the project | That subagent |

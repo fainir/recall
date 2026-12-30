@@ -72,6 +72,8 @@ Point any MCP client at recall and the project's repository. `--read-only` lets 
 codex mcp add recall -- npx -y @fainir/recall --claude-code /path/to/your/repo --read-only
 ```
 
+For a second project use a second name, such as `recall-shop`: with the same name, Codex replaces the first entry.
+
 **Cursor** (`.cursor/mcp.json` in the project, or `~/.cursor/mcp.json`)
 
 ```json

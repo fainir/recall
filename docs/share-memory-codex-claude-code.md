@@ -1,9 +1,10 @@
 # Can Codex and Claude Code share memory?
 
-**Short answer:** not by themselves. Claude Code keeps its memory in `~/.claude/projects/<project>/memory/`, Codex keeps its own in `~/.codex/`, and neither reads the other's. Two things close the gap:
+**Short answer:** not by themselves. Claude Code keeps its memory in `~/.claude/projects/<project>/memory/`, Codex keeps its own in `~/.codex/`, and neither reads the other's. Three things close the gap:
 
 1. **Rules:** put them in one `AGENTS.md`. Both read it.
-2. **Memories:** give Codex access to Claude Code's memory folder over MCP. With recall that is one command:
+2. **A copy of the memories:** type `/import` in Codex and choose Claude Code. This is built in.
+3. **The memories themselves:** give Codex access to Claude Code's memory folder over MCP. With recall that is one command:
 
 ```bash
 codex mcp add recall -- npx -y @fainir/recall --claude-code /path/to/your/repo --read-only
@@ -21,7 +22,7 @@ It needs Node.js 18 or newer. There is no account, no database and nothing to ke
 
 ## Step 1: one AGENTS.md for the rules
 
-Since version 2.1.277, Claude Code reads `AGENTS.md` by itself when the project has no `CLAUDE.md`. If you have a `CLAUDE.md` you want to keep, add this line to it:
+Since version 2.1.277, Claude Code reads `AGENTS.md` by itself when the project has neither a `CLAUDE.md` nor a `CLAUDE.local.md`. If you have one that you want to keep, add this line to it:
 
 ```text
 @AGENTS.md
@@ -29,9 +30,22 @@ Since version 2.1.277, Claude Code reads `AGENTS.md` by itself when the project 
 
 This covers what you write down yourself. It does not cover what Claude Code notices while working, such as your corrections. That goes into its memory folder.
 
-## Step 2: let Codex read Claude Code's memory
+## Step 2: a copy, or the memory itself?
 
-Run the command from the top once per project, with the path of your repository. Then start Codex there and ask: "What do you remember about this project?" Codex gets these tools:
+| | [`/import`](https://learn.chatgpt.com/docs/import) in Codex | recall |
+|---|---|---|
+| What Codex gets | A copy of Claude Code's project memories | The files Claude Code writes, as they are now |
+| After Claude Code learns something new | Import again, or switch on automatic updates in the ChatGPT desktop app (Settings > Import) | Nothing to do |
+| Can Codex add to Claude Code's memory? | No | Yes, if you want that |
+| To install | Nothing | One command per project |
+
+If you are moving to Codex, take `/import`. If you use both side by side, go on here.
+
+## Step 3: let Codex read Claude Code's memory
+
+Run the command from the top with the path of your repository. **For a second project, use a second name,** such as `recall-shop` in place of `recall`. With the same name, Codex replaces the first entry.
+
+Then start Codex there and ask: "What do you remember about this project?" Codex gets these tools:
 
 | Tool | What it does |
 |---|---|
